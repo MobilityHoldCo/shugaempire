@@ -20,7 +20,7 @@ export function middleware(request: NextRequest) {
   }
 
   // Redirect everything else to /maintenance
-  return NextResponse.rewrite(new URL('/maintenance', request.url))
+  return NextResponse.redirect(new URL('/maintenance', request.url))
 }
 
 export const config = {
