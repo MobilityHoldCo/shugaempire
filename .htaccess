@@ -3,6 +3,14 @@ DirectoryIndex index.html index.php
 
 RewriteEngine On
 
+# ============================================================
+# MAINTENANCE MODE — comment out these 3 lines to disable
+# ============================================================
+RewriteCond %{REQUEST_URI} !^/maintenance\.html$
+RewriteCond %{REQUEST_URI} !^/api/
+RewriteRule ^ /maintenance.html [R=302,L]
+# ============================================================
+
 
 # 1. Force HTTPS and normalize www to non-www
 RewriteCond %{HTTPS} off [OR]
